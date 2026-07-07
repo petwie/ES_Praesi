@@ -6,6 +6,8 @@ const INK2   = "13314A"; // slightly lighter navy
 const TEAL   = "14B8A6"; // primary accent
 const TEALD  = "0F766E"; // deep teal
 const AMBER  = "F59E0B"; // human/AI highlight accent
+const GREEN  = "16A34A"; // fulfilled status
+const RED    = "DC2626"; // open status
 const SLATE  = "334155"; // body text
 const MUTED  = "64748B"; // captions
 const LIGHT  = "FFFFFF";
@@ -71,10 +73,8 @@ let n = 0;
   s.addShape(p.shapes.OVAL, { x: 10.4, y: -2.2, w: 6.5, h: 6.5, fill: { color: INK2 } });
   s.addShape(p.shapes.OVAL, { x: 11.6, y: 3.7, w: 4.2, h: 4.2, fill: { color: TEALD, transparency: 55 } });
   tag(s, "Abschlusspräsentation · ESP · Team 4", 0.9, 1.15, TEAL);
-  s.addText("KI-gestützte\nFirmware-Entwicklung", { x: 0.85, y: 1.7, w: 10.5, h: 2.3, fontFace: FH, fontSize: 52, bold: true, color: LIGHT, lineSpacingMultiple: 0.95, margin: 0 });
-  s.addText("Smart USB-PD Power Bank  ·  ESP32-C3", { x: 0.9, y: 4.25, w: 10, h: 0.5, fontFace: FB, fontSize: 20, color: TEAL, margin: 0 });
-  s.addText("Wie wir mit Claude Code & Codex Code erzeugt haben — mit einem Rahmen, statt die Arbeit auszulagern.",
-    { x: 0.9, y: 4.9, w: 9.8, h: 0.7, fontFace: FB, fontSize: 15, italic: true, color: "9FB3C8", margin: 0 });
+  s.addText("Smart USB-PD Power Bank  ·  ESP32-C3", { x: 0.85, y: 1.7, w: 10.5, h: 2.3, fontFace: FH, fontSize: 52, bold: true, color: LIGHT, lineSpacingMultiple: 0.95, margin: 0 });
+  s.addText("KI-unterstützte\nFirmware-Entwicklung", { x: 0.9, y: 4.25, w: 10, h: 0.5, fontFace: FB, fontSize: 20, color: TEAL, margin: 0 });
   s.addShape(p.shapes.LINE, { x: 0.92, y: 5.95, w: 4.2, h: 0, line: { color: TEALD, width: 1.5 } });
   s.addText([{ text: "Laurenz Untiedt", options: { bold: true, color: LIGHT } }, { text: "   ·   USB / PD, State Machine, BLE, OLED\n", options: { color: "9FB3C8", breakLine: true } },
              { text: "Peter Wienken", options: { bold: true, color: LIGHT } }, { text: "   ·   Power / Charger, Telemetry, Safety", options: { color: "9FB3C8" } }],
@@ -140,6 +140,44 @@ let n = 0;
     { x: 7.75, y: 5.75, w: 4.65, h: 1.0, fontFace: FB, fontSize: 13, valign: "middle", margin: 0 });
   pageNum(s, n);
   s.addNotes("Kernaussage System: Sicherheit liegt in Hardware (BMS, Charger-Schutz), Firmware ist Supervisor. Drei I²C-Geräte teilen einen Bus -> Arbitrierung per Mutex. Blockschaltbild + Foto der eigenen Platine einfügen.");
+}
+// ===================== 6. EIGENE HARDWARE
+{
+  let s = p.addSlide(); n++;
+  header(s, "Teil 1 · Architektur", "Unsere eigene Hardware", "Laurenz / Peter");
+  placeholder(s, 0.7, 1.95, 7.1, 4.8, "Foto(s) der selbst gebauten Platine / des Aufbaus\n(Bestückung, Anschlüsse, Messaufbau)");
+  card(s, 8.05, 1.95, 4.55, 4.8, CARD);
+  s.addText("Selbst entworfen & aufgebaut", { x: 8.3, y: 2.2, w: 4.1, h: 0.5, fontFace: FH, fontSize: 18, bold: true, color: INK, margin: 0 });
+  s.addText([
+    { text: "Schaltung & Layout in Eigenarbeit", options: { bullet: true, breakLine: true } },
+    { text: "Bestückung der Leistungs- und PD-Sektion", options: { bullet: true, breakLine: true } },
+    { text: "Gemeinsamer I²C-Bus für Charger, PD-PHY, OLED", options: { bullet: true, breakLine: true } },
+    { text: "Bring-up in Mini-Schritten auf echter Hardware", options: { bullet: true } },
+  ], { x: 8.3, y: 2.85, w: 4.1, h: 3.6, fontFace: FB, fontSize: 13.5, color: SLATE, paraSpaceAfter: 10, margin: 0 });
+  pageNum(s, n);
+  s.addNotes("Prof-Wunsch: Hardware kurz zeigen, weil selbst gemacht. 1–2 Fotos, ggf. ein Detail. Live-Showcase läuft separat, nicht in der pptx.");
+}
+
+// ===================== 6b. HARDWARE STACKUP & LAYOUT
+{
+  let s = p.addSlide(); n++;
+  header(s, "Teil 1 · Architektur", "Leiterplatte — Stackup & Layout", "Laurenz / Peter");
+  placeholder(s, 0.7, 1.95, 4.15, 4.8, "PCB-Stackup\n(Lagenaufbau: Signal / GND / Power / Signal,\nKupfer- & Prepreg-Dicken, Materialangabe)");
+  placeholder(s, 5.0, 1.95, 4.15, 4.8, "Layout-Screenshots\n(Top-/Bottom-Copper, Bestückungsplan)");
+  card(s, 9.3, 1.95, 3.3, 4.8, CARD);
+  s.addText("Designentscheidungen", { x: 9.55, y: 2.2, w: 2.85, h: 0.5, fontFace: FH, fontSize: 16, bold: true, color: INK, margin: 0 });
+  s.addText([
+    { text: "Lagenzahl & Aufbau", options: { bullet: true, bold: true, breakLine: true, color: INK } },
+    { text: "[Anzahl Lagen ergänzen]", options: { breakLine: true, italic: true, color: MUTED, fontSize: 11 } },
+    { text: "USB-Datenpaar", options: { bullet: true, bold: true, breakLine: true, color: INK } },
+    { text: "[Impedanz / Routing ergänzen]", options: { breakLine: true, italic: true, color: MUTED, fontSize: 11 } },
+    { text: "Leistungs-/Charger-Sektion", options: { bullet: true, bold: true, breakLine: true, color: INK } },
+    { text: "[Kupferflächen, Thermik ergänzen]", options: { breakLine: true, italic: true, color: MUTED, fontSize: 11 } },
+    { text: "Masse & Entkopplung", options: { bullet: true, bold: true, breakLine: true, color: INK } },
+    { text: "[GND-Konzept ergänzen]", options: { italic: true, color: MUTED, fontSize: 11 } },
+  ], { x: 9.55, y: 2.75, w: 2.85, h: 3.9, fontFace: FB, fontSize: 12.5, color: SLATE, paraSpaceAfter: 4, margin: 0 });
+  pageNum(s, n);
+  s.addNotes("Platzhalter für echte Board-Daten: Stackup (Lagenaufbau), Layout-Screens (Top/Bottom), Designpunkte. Bewusst KEINE erfundenen Zahlen — die eckigen Klammern mit euren realen Werten füllen (Lagenzahl, Impedanz der USB-Leitungen, Kupferflächen der Leistungssektion, GND-Konzept).");
 }
 
 // ===================== 5. SOFTWAREARCHITEKTUR
@@ -371,43 +409,54 @@ let n = 0;
   pageNum(s, n);
   s.addNotes("Direkt nach der State-Machine zeigen: Nicht jede Task darf Zustandswechsel auslösen. Quellen sind pd_policy, safety_supervisor, telemetry, user_input und Boot-Code. power_management bekommt nur Kommandos von state_machine; display_ui/BLE lesen bzw. notifizieren aus SystemState.");
 }
-// ===================== 6. EIGENE HARDWARE
-{
-  let s = p.addSlide(); n++;
-  header(s, "Teil 1 · Architektur", "Unsere eigene Hardware", "Laurenz / Peter");
-  placeholder(s, 0.7, 1.95, 7.1, 4.8, "Foto(s) der selbst gebauten Platine / des Aufbaus\n(Bestückung, Anschlüsse, Messaufbau)");
-  card(s, 8.05, 1.95, 4.55, 4.8, CARD);
-  s.addText("Selbst entworfen & aufgebaut", { x: 8.3, y: 2.2, w: 4.1, h: 0.5, fontFace: FH, fontSize: 18, bold: true, color: INK, margin: 0 });
-  s.addText([
-    { text: "Schaltung & Layout in Eigenarbeit", options: { bullet: true, breakLine: true } },
-    { text: "Bestückung der Leistungs- und PD-Sektion", options: { bullet: true, breakLine: true } },
-    { text: "Gemeinsamer I²C-Bus für Charger, PD-PHY, OLED", options: { bullet: true, breakLine: true } },
-    { text: "Bring-up in Mini-Schritten auf echter Hardware", options: { bullet: true } },
-  ], { x: 8.3, y: 2.85, w: 4.1, h: 3.6, fontFace: FB, fontSize: 13.5, color: SLATE, paraSpaceAfter: 10, margin: 0 });
-  pageNum(s, n);
-  s.addNotes("Prof-Wunsch: Hardware kurz zeigen, weil selbst gemacht. 1–2 Fotos, ggf. ein Detail. Live-Showcase läuft separat, nicht in der pptx.");
-}
 
-// ===================== 6b. HARDWARE STACKUP & LAYOUT
+// ===================== 6c. PFLICHTENHEFT-STATUS
 {
   let s = p.addSlide(); n++;
-  header(s, "Teil 1 · Architektur", "Leiterplatte — Stackup & Layout", "Laurenz / Peter");
-  placeholder(s, 0.7, 1.95, 4.15, 4.8, "PCB-Stackup\n(Lagenaufbau: Signal / GND / Power / Signal,\nKupfer- & Prepreg-Dicken, Materialangabe)");
-  placeholder(s, 5.0, 1.95, 4.15, 4.8, "Layout-Screenshots\n(Top-/Bottom-Copper, Bestückungsplan)");
-  card(s, 9.3, 1.95, 3.3, 4.8, CARD);
-  s.addText("Designentscheidungen", { x: 9.55, y: 2.2, w: 2.85, h: 0.5, fontFace: FH, fontSize: 16, bold: true, color: INK, margin: 0 });
-  s.addText([
-    { text: "Lagenzahl & Aufbau", options: { bullet: true, bold: true, breakLine: true, color: INK } },
-    { text: "[Anzahl Lagen ergänzen]", options: { breakLine: true, italic: true, color: MUTED, fontSize: 11 } },
-    { text: "USB-Datenpaar", options: { bullet: true, bold: true, breakLine: true, color: INK } },
-    { text: "[Impedanz / Routing ergänzen]", options: { breakLine: true, italic: true, color: MUTED, fontSize: 11 } },
-    { text: "Leistungs-/Charger-Sektion", options: { bullet: true, bold: true, breakLine: true, color: INK } },
-    { text: "[Kupferflächen, Thermik ergänzen]", options: { breakLine: true, italic: true, color: MUTED, fontSize: 11 } },
-    { text: "Masse & Entkopplung", options: { bullet: true, bold: true, breakLine: true, color: INK } },
-    { text: "[GND-Konzept ergänzen]", options: { italic: true, color: MUTED, fontSize: 11 } },
-  ], { x: 9.55, y: 2.75, w: 2.85, h: 3.9, fontFace: FB, fontSize: 12.5, color: SLATE, paraSpaceAfter: 4, margin: 0 });
+  header(s, "Teil 1 · Abgleich", "Pflichtenheft — was ist erfüllt?", "Laurenz / Peter");
+  s.addText("Abgleich gegen Pflichtenheft v0.2: MUSS-Anforderungen sind abnahmerelevant; SOLL/KANN werden als Prototypenstand eingeordnet.",
+    { x: 0.7, y: 1.68, w: 11.8, h: 0.38, fontFace: FB, fontSize: 12.2, color: SLATE, margin: 0 });
+
+  const statusPill = (txt, x, y, col) => {
+    s.addShape(p.shapes.ROUNDED_RECTANGLE, { x, y, w: 1.15, h: 0.36, fill: { color: col }, rectRadius: 0.08 });
+    s.addText(txt, { x, y: y+0.02, w: 1.15, h: 0.28, fontFace: FB, fontSize: 9.4, bold: true, color: LIGHT, align: "center", valign: "middle", margin: 0 });
+  };
+  const reqRow = (x, y, id, title, detail, col) => {
+    s.addShape(p.shapes.OVAL, { x, y: y+0.02, w: 0.34, h: 0.34, fill: { color: col } });
+    s.addText(id, { x: x+0.44, y: y-0.01, w: 0.86, h: 0.22, fontFace: FB, fontSize: 9.6, bold: true, color: col, margin: 0 });
+    s.addText(title, { x: x+1.05, y: y-0.02, w: 4.35, h: 0.22, fontFace: FB, fontSize: 10.4, bold: true, color: INK, margin: 0, fit: "shrink" });
+    s.addText(detail, { x: x+0.44, y: y+0.22, w: 4.95, h: 0.36, fontFace: FB, fontSize: 8.8, color: SLATE, margin: 0, fit: "shrink" });
+  };
+
+  card(s, 0.7, 2.22, 5.9, 3.9, CARD2);
+  statusPill("ERFUELLT", 1.0, 2.45, GREEN);
+  s.addText("Umgesetzt / demonstrierbar", { x: 2.3, y: 2.42, w: 3.9, h: 0.38, fontFace: FH, fontSize: 17, bold: true, color: INK, margin: 0 });
+  const done = [
+    ["F1/F2", "USB-C als Lade-/Entladepfad", "Bidirektionaler Power-Pfad ueber BQ25798 und USB-C."],
+    ["F4", "30-W-Ausgangsleistung", "30 W wurden erreicht; final im Messprotokoll dokumentieren."],
+    ["F3/F6/F9", "USB-C-PD-Aushandlung", "FUSB302B + portierter TCPMv2-Stack; Profile werden per Policy freigegeben."],
+    ["F7/F8", "Schutzlogik", "Safety-Supervisor, Fault-Auswertung, Temperatur-/Rueckstromschutz im Konzept."],
+    ["F13", "Smartphone-Anbindung", "BLE-Service stellt Telemetrie und Statusdaten bereit."]
+  ];
+  done.forEach((r, i) => reqRow(1.0, 3.02 + i*0.56, r[0], r[1], r[2], GREEN));
+
+  card(s, 6.9, 2.22, 5.7, 3.9, CARD);
+  statusPill("OFFEN", 7.2, 2.45, RED);
+  s.addText("In Arbeit / noch nachzuweisen", { x: 8.5, y: 2.42, w: 3.8, h: 0.38, fontFace: FH, fontSize: 17, bold: true, color: INK, margin: 0 });
+  const open = [
+    ["F10/F11", "OLED-Anzeige am Geraet", "Schnittstellen und Display-UI stehen; OLED ist noch nicht angeschlossen."],
+    ["F5", "Notebook-Kapazitaet ~45 Wh", "Akkupack-Dimensionierung vorhanden; Laufzeitnachweis steht aus."],
+    ["F12/F15", "Warnungen bei niedrigem Akku", "Schwellenwerte und Anzeige-/Warnverhalten muessen final parametriert werden."],
+    ["F14", "Erweiterte Statistiken", "Wirkungsgrad, Restlaufzeit und Historie sind nachgelagert."],
+    ["F16/NF9", "Drahtloses Firmware-Update", "Als Erweiterung vorgesehen, im Prototyp noch nicht umgesetzt."]
+  ];
+  open.forEach((r, i) => reqRow(7.2, 3.02 + i*0.56, r[0], r[1], r[2], i < 2 ? AMBER : RED));
+
+  s.addShape(p.shapes.ROUNDED_RECTANGLE, { x: 0.7, y: 6.35, w: 11.9, h: 0.52, fill: { color: INK }, rectRadius: 0.08 });
+  s.addText("Abnahmefokus: Live-Demo fuer Laden/Entladen, PD-Verhandlung, Anzeige, Telemetrie und Sicherheitsreaktionen; offene Punkte transparent begruenden.",
+    { x: 0.95, y: 6.48, w: 11.35, h: 0.24, fontFace: FB, fontSize: 10.7, bold: true, color: LIGHT, align: "center", margin: 0, fit: "shrink" });
   pageNum(s, n);
-  s.addNotes("Platzhalter für echte Board-Daten: Stackup (Lagenaufbau), Layout-Screens (Top/Bottom), Designpunkte. Bewusst KEINE erfundenen Zahlen — die eckigen Klammern mit euren realen Werten füllen (Lagenzahl, Impedanz der USB-Leitungen, Kupferflächen der Leistungssektion, GND-Konzept).");
+  s.addNotes("Diese Folie basiert auf dem Pflichtenheft Smart IoT Power Bank v0.2. Beim Vortrag klar trennen: umgesetzt bzw. demonstrierbar vs. noch nicht final nachgewiesen. F4/F5 sind besonders sensibel, weil MUSS: nicht behaupten, sondern mit Messung oder ehrlicher Einordnung belegen.");
 }
 
 // ===================== 7. DIVIDER Teil 2
