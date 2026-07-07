@@ -1,0 +1,17 @@
+{
+  "name": "downloads",
+  "version": "1.0.0",
+  "description": "Entwicklung einer intelligenten Power Bank, die über die reine Ladefunktion hinausgeht. Kernfokus ist die **energetische Charakterisierung** der verwendeten Hardware mittels präziser Sensorik und die Implementierung von **Long-Term Battery Analytics** via IoT. Das Projekt demonstriert den Übergang von einfacher Breadboard-Elektronik zu einem integrierten Systemdesign auf einem Custom-PCB.",
+  "main": "build_deck.js",
+  "scripts": {
+    "build": "node build_deck.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
